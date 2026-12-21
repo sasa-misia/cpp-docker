@@ -6,6 +6,7 @@ What users notice, newest first.
 
 ### Added
 
+- MIT licence.
 - VS Code environment with debugger, CMake, clang-tidy, CSV, Office, PDF and picture previews.
 - zsh with Oh My Zsh, suggestions and colours.
 - CMake presets: `debug` finds memory errors, `release` is fast.
