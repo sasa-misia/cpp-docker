@@ -1,0 +1,38 @@
+name: cpp-dev
+
+services:
+  cpp:
+    image: cpp-dev:latest
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        USER_UID: ${USER_UID:-1000} # on Linux, your own `id -u`
+        USER_GID: ${USER_GID:-1000} # on Linux, your own `id -g`
+
+    container_name: cpp-dev
+    hostname: cpp-dev # shown in the terminal prompt
+
+    volumes:
+      - .:/workspace # the whole project, so every edit is kept on the host
+      - zsh-history:/commandhistory
+
+    cap_add:
+      - SYS_PTRACE # for gdb, remove if in production
+
+    security_opt:
+      - seccomp=unconfined # for gdb, remove if in production
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    init: true # forwards signals, so the container stops at once
+    command: sleep infinity # keeps it alive; enter with: docker compose exec cpp zsh
+    restart: unless-stopped
+
+volumes:
+  zsh-history:
+
+networks:
+  default:
+    name: cpp-dev
