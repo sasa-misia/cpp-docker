@@ -1,3 +1,12 @@
-/build
-/scripts
-/data
+# personal work: never committed
+/scripts/
+/data/
+
+/build/
+bin/
+compile_commands.json
+.cache/
+.env
+.agents/board/
+.claude/settings.local.json
+.claude/worktrees/
