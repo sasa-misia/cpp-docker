@@ -4,7 +4,7 @@ You need only Docker.
 
 1. Create a branch.
 2. Change what you need; [How it works](docs/how-it-works.md) says which file does what.
-3. Run the check: format, both presets, clang-tidy, Valgrind, GDB, the terminal.
+3. Changed only manuals? Skip this. Otherwise run the check: format, both presets, clang-tidy, Valgrind, GDB, the terminal.
 
    ```bash
    docker compose run --build --rm cpp bash docker/check.sh
